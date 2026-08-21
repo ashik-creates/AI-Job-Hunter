@@ -1,12 +1,15 @@
 const express = require("express");
 
+const {
+  createJob,
+  getAllJobs,
+  getJobById,
+} = require("../controllers/jobController");
+
 const router = express.Router();
 
-router.get("/", (req, res) => {
-  res.json({
-    success: true,
-    message: "Jobs route is working",
-  });
-});
+router.post("/", createJob);
+router.get("/", getAllJobs);
+router.get("/:id", getJobById);
 
 module.exports = router;

@@ -4,6 +4,8 @@ require("dotenv").config();
 
 const { connectDB } = require("./config/db");
 const jobRoutes = require("./routes/jobRoutes");
+const profileRoutes = require("./routes/profileRoutes");
+const aiRoutes = require("./routes/aiRoutes");
 
 const app = express();
 
@@ -19,6 +21,8 @@ app.get("/", (req, res) => {
 });
 
 app.use("/api/jobs", jobRoutes);
+app.use("/api/profile", profileRoutes);
+app.use("/api/ai", aiRoutes);
 
 const PORT = process.env.PORT || 5000;
 
